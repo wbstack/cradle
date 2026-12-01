@@ -8,7 +8,7 @@
       }
     ],
     "require": {
-      "wbstack/magnustools": "dev-main#02267937eec783642d30ce987c53a99e285f4676"
+      "wbstack/magnustools": "dev-main#19b1525f5ceb7d75fe5ac3fb90510a63e04431df"
     },
     "scripts": {
         "post-install-cmd": [

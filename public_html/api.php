@@ -4,6 +4,7 @@
 #ini_set('display_errors', 'On');
 
 require __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../vendor/wbstack/magnustools/public_html/php/WbstackMagnusOauth.php';
 
 function get_config() {
 	// $js = file_get_contents('config.js');
@@ -30,7 +31,14 @@ function get_config() {
 
 $config = get_config() ;
 $oauth_url = $config->oauth_url ;
-$widar = new Toolforge\Widar ( 'cradle' , $oauth_url ) ;
+WbstackMagnusOauth::setOauthDetails(
+	'Cradle',
+	'1.0.0',
+	[ 'highvolume', 'editpage', 'createeditmovepage', 'rollback', 'delete' ],
+	'/tools/cradle/api.php'
+);
+$oauth_params = WbstackMagnusOauth::getOauthParams( 'cradle', '/tools/cradle' );
+$widar = new Toolforge\Widar ( 'cradle' , $oauth_url , $oauth_params ) ;
 $widar->attempt_verification_auto_forward ( $config->cradle_url ) ;
 $widar->authorization_callback = $config->cradle_api ;
 try {
